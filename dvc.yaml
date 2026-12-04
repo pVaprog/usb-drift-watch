@@ -1,0 +1,17 @@
+stages:
+  generate:
+    cmd: docker compose run --rm --no-deps api python generate.py
+    deps:
+      - core.py
+      - generate.py
+    outs:
+      - work/datasets
+  train:
+    cmd: docker compose run --rm --no-deps api python train.py
+    deps:
+      - core.py
+      - train.py
+      - requirements.txt
+      - work/datasets
+    outs:
+      - work/model

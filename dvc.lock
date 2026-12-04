@@ -1,0 +1,45 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: docker compose run --rm --no-deps api python generate.py
+    deps:
+    - path: core.py
+      hash: md5
+      md5: 8fa717e560e39b77ef5f128a9bacf6a0
+      size: 3120
+    - path: generate.py
+      hash: md5
+      md5: ddfbb40951e087ea8b9f4debb91cc694
+      size: 888
+    outs:
+    - path: work/datasets
+      hash: md5
+      md5: 7d9ad620672d1155d9fd190b8b8a94e2.dir
+      size: 94270
+      nfiles: 3
+  train:
+    cmd: docker compose run --rm --no-deps api python train.py
+    deps:
+    - path: core.py
+      hash: md5
+      md5: 8fa717e560e39b77ef5f128a9bacf6a0
+      size: 3120
+    - path: requirements.txt
+      hash: md5
+      md5: d812faaf378588bbc1aa9d8c676f5301
+      size: 142
+    - path: train.py
+      hash: md5
+      md5: b0284c6233f2ec71058640cefca3653b
+      size: 3863
+    - path: work/datasets
+      hash: md5
+      md5: 7d9ad620672d1155d9fd190b8b8a94e2.dir
+      size: 94270
+      nfiles: 3
+    outs:
+    - path: work/model
+      hash: md5
+      md5: d0d6f89e6dbdddc5b8c97fe2b70c2525.dir
+      size: 323365
+      nfiles: 2
